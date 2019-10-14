@@ -102,10 +102,11 @@ We evaluated the network homogeneity and reliability of the acquired atlas.
 ### Step_6th_LoadingEffects:
 Mass-univariate associations between loading and age/executive performance of each vertex. FDR correction (Q < 0.05) was accounted.
 1. Step_1st_AgeCognitionEffects_AtlasLoading.R
-Applying GAM model to each vertex to test the age and cognition effect of network loadings. 
-2. Step_2nd_WriteEffectMap_Back_Age.m & Step_2nd_WriteEffectMap_Back_Cognition.m
-3. Step_3rd_AgeEffects_Visualize_Worrkbench.m & Step_3rd_CognitionEffects_Visualize_Workbench.m
-Both step 2nd and 3rd are for visualization of the results. 
+<br>&emsp; ```Applying GAM model to each vertex to test the age and cognition effect of network loadings.```
+2. Step_2nd_WriteEffectMap_Workbench_Age.m & Step_2nd_WriteEffectMap_Workbench_EF.m
+<br>&emsp; ```Creating the workbench file to visualizing both age and EF effects.```
+3. Step_3th_NetworkLoading_Young_Old.m
+<br>&emsp; ```Comparing the atlas between young group and old group.```
 
 ### Step_7th_PredictionAnalysis:
 Individualized prediction of brain maturity and executive function performance using brain functional topography (i.e., the pattern of whole-brain loadings or discrete labels).
@@ -143,6 +144,8 @@ Here we used whole-brain loading pattern as features for prediction.
 We used discrete atlas from NMF to predict brain maturity and executive function performance. Totally the same steps as AtlasLoading part.
 #### AtlasLabel_Kong
 We used discrete atlas from MS-HBM method to predict brain maturity and executive function performance. Totally the same steps as AtlasLoading part.
+### AtlasLoading_7Networks
+We used the network loading from 7 networks parcellation to predict brain maturity and executive function performance. Totally the same steps as AtlasLoading
 
 ### Step_8th_Corr_EvoMyelinCBF
 We calculated the Pearson correlation between topographic variability and age/cognition weight, evolutionary expansion ```(Hill et al., 2010, PNAS)```/myelin ```(Glasser and Van Essen, 2011, JN)/cerebral blood flow. Spin test ```(https://github.com/spin-test/spin-test; Alexander-Bloch et al., 2018, NeuroImage)``` was used to evaluate the significance of the correlation.
