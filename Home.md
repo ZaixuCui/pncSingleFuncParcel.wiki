@@ -34,17 +34,23 @@ Here, step1 to step4 are codes for single brain functional parcellation ```(Li e
 <br>&emsp; ```Based on the acquired group atlas and the subject's specific fMRI data, we calculated the atlas for this specific subject. Finally, each subject had a loading matrix (size: 18715*17), in which the loading value quantifies the probability each vertex belonging to each network.```
 5. Step_5th_AtlasInformation_Extract.m
 <br>&emsp; ```Extract all subjects' loading matrix information into the same folder.```
-<br>&emsp; ```Also, extract the discrete atlas for each subject by categorizing each vertex to the network with the highest loading, and put them into the same folder.```
+<br>&emsp; ```Also, extracting the discrete atlas for each subject by categorizing each vertex to the network with the highest loading, and put them into the same folder.```
 6. Step_6th_GroupAtlas_Extract.m
-<br>&emsp; ```Extract loading matrix group atlas (the output of the script 'Step_3rd_SelRobustInit.m') and create the group discrete atlas by categorizing each vertex to the network with the highest loading.```
-7. Step_7th_Visualize_Workbench_Atlas.m
+<br>&emsp; ```Extracting loading matrix group atlas (the output of the script 'Step_3rd_SelRobustInit.m') and create the group discrete atlas by categorizing each vertex to the network with the highest loading.```
+7. Step_7th_NetworkNaming_Yeo17.m & Step_7th_NetworkNaming_Power.m
+<br>&emsp; ```Calculating the overlap between our networks with Yeo17 and Power atlas.```
+8. Step_8th_Visualize_Workbench_Atlas.m
 <br>&emsp; ```Creating files for workbench visualization, including group loading map of 17 network, group hard label atlas and two specific subjects' hard label atlases.```
-8. Step_8th_Visualize_Workbench_AtlasVariability.m
+8. Step_9th_1_Visualize_Workbench_AtlasVariability.m
 <br>&emsp; ```Calculating inter-subjects variability of loadings according to the formula: MADM=median(|x(i) - median(x)|).```
 <br>&emsp; ```Calculating the average of 17 variability brain map.```
 <br>&emsp; ```Calculating inter-subjects variability of all subjects hard label atlases according to the formula: H(x)=-sum(p(label(i))*log2(p(label(i))), i is from 1 to 17, p(label(i)) is the probability label(i) appears.```
-9. Step_10th_ViolinPlot_AtlasVariability.R
+9. Step_9th_2_Visualize_Workbench_AtlasVariability.m
+<br>&emsp; ```Calculating network variability map of the three age groups, including youngest (231 subjects), middle (231 subjects) and oldest (231 subjects).```
+10. Step_10th_ViolinPlot_AtlasVariability_Loading.R
 <br>&emsp; ```Visualizing the variability of each network using violin plot.```
+11. Step_11th_SingleParcellation_7Networks
+<br>&emsp; ```Single parcellation into 7 networks for validation analysis.```
 
 ### Step_3rd_SingleParcellation_Kong:
 Using Kong et al's single brain parcellation method ```(Kong et al., 2018, Cerebral Cortex; https://github.com/ThomasYeoLab/CBIG/tree/master/stable_projects/brain_parcellation/Kong2019_MSHBM)``` on our dataset. Then we will test the consistence between our results and Kong et al's method.
