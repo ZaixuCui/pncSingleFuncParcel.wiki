@@ -14,7 +14,7 @@ The spatial distribution of large-scale functional networks on the anatomic cort
 3. Step_3rd_CopyStructFSFiles.R
 <br>&emsp; ```Copying FreeSurfer processing results of structural MRI data, will be used for projecting functional data to surface space.```
 4. Step_4th_DataFSProcessing.m
-&emsp; ```Projecting functional time series to surface space, and smoothing with 6mm kernel size in the fsaverage5 surface space. ```
+<br>&emsp; ```Projecting functional time series to surface space, and smoothing with 6mm kernel size in the fsaverage5 surface space. ```
 5. Step_5th_MergeModalities.m
 <br>&emsp; ```Merging the three functional MRI runs across time points.```
 6. Step_6th_tSNRMask_1_ExtractSignal.m; Step_6th_tSNRMask_2_ProjectSurface.m; Step_6th_tSNRMask_3_ModeNorm_Thresh.m
