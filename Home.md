@@ -17,6 +17,10 @@ The spatial distribution of large-scale functional networks on the anatomic cort
 &emsp; ```Projecting functional time series to surface space, and smoothing with 6mm kernel size in the fsaverage5 surface space. ```
 5. Step_5th_MergeModalities.m
 <br>&emsp; ```Merging the three functional MRI runs across time points.```
+6. Step_6th_tSNRMask_1_ExtractSignal.m; Step_6th_tSNRMask_2_ProjectSurface.m; Step_6th_tSNRMask_3_ModeNorm_Thresh.m
+<br>&emsp; ```1. Extracting the first frame of acquisition (post-steady state magnetization) of the three runs of all subjects.```
+<br>&emsp; ```2. Projecting the acquired data to the surface.```
+<br>&emsp; ```3. Normalizing the acquired average BOLD data to a mode of 1000 and create a mask removing the regions with low SNR (signal < 800).```
 
 ### Step_2nd_SingleParcellation:
 Here, step1 to step4 are codes for single brain functional parcellation ```(Li et al., 2017, NeuroImage)```. See ```https://github.com/hmlicas/Collaborative_Brain_Decomposition``` for the codes of single parcellation. To better compare with other methods ```(Yeo et al., 2011, J Neurophysiol; Kong et al., 2018, Cerebral Cortex)```, we parcellated the brain into 17 networks.
