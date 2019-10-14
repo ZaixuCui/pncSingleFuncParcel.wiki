@@ -1,0 +1,144 @@
+Welcome to the pncSingleFuncParcel wiki!
+
+## Abstract:
+The spatial distribution of large-scale functional networks on the anatomic cortex differs between individuals, and is particularly variable in networks responsible for executive function. However, it remains unknown how this functional topography evolves in development and supports cognition. Capitalizing upon advances in machine learning and a large sample of youth (n=693, ages 8-23y) imaged with 27 minutes of high-quality fMRI data, we delineate how functional topography evolves during youth. We found that the functional topography of association networks is refined with age, allowing accurate prediction of an unseen individual’s brain maturity. Furthermore, the cortical representation of executive networks predicts individual differences in executive function. Finally, variability of functional topography is  associated with fundamental properties of brain organization including evolutionary expansion, cortical myelination, and cerebral blood flow. Our results emphasize the importance of considering both the plasticity and diversity of functional neuroanatomy during development, and suggest advances in personalized therapeutics. 
+
+
+## Run the codes according to the order:
+### Step_1st_PrepareData:
+1. Step_1st_SubjectFilter.R
+<br>&emsp; Selecting our sample (i.e., 693 subjects).
+<br>&emsp; ```Inclusion criteria: ltnExcludev2 = 0; fsFinalExclude = 0; restExclude = 0; restExcludeVoxelwise = 0; nbackFcExclude = 0; nbackFcExcludeVoxelwise = 0; idemoFcExclude = 0; idemoFcExcludeVoxelwise = 0. Finally, a sample of 693 subjects was created.```
+2. Step_2nd_ExtractBehavior.R
+<br>&emsp; ```We extracted the demographics, head motion during scanning and cognition performance (i.e., executive performance, memory and social cognition).```
+3. Step_3rd_CopyStructFSFiles.R
+<br>&emsp; ```Copying FreeSurfer processing results of structural MRI data, will be used for projecting functional data to surface space.```
+4. Step_4th_DataFSProcessing.m
+&emsp; ```Projecting functional time series to surface space, and smoothing with 6mm kernel size in the fsaverage5 surface space. ```
+5. Step_5th_MergeModalities.m
+<br>&emsp; ```Merging the three functional MRI runs across time points.```
+
+### Step_2nd_SingleParcellation:
+Here, step1 to step4 are codes for single brain functional parcellation ```(Li et al., 2017, NeuroImage)```. See ```https://github.com/hmlicas/Collaborative_Brain_Decomposition``` for the codes of single parcellation. To better compare with other methods ```(Yeo et al., 2011, J Neurophysiol; Kong et al., 2018, Cerebral Cortex)```, we parcellated the brain into 17 networks.
+1. Step_1st_CreatePrepData.m
+<br>&emsp; ```Creating the spatial neighborhood for fsaverage5 surface space. After removing medial wall, we have 18715 vertices.```
+2. Step_2nd_ParcellationInitialize.m
+<br>&emsp; ```Calculating the group parcellation, which will be the initialization of single subject parcellation. We randomly chose 100 subjects and combined these subjects' data along time points and run non-negative matrix factorization (NMF) to decompose the whole brain into 17 networks. We repeated this procedure 50 times, finally 50 group atlas was acquired.```
+3. Step_3rd_SelRobustInit.m
+<br>&emsp; ```Using normalized cuts based spectrum clustering method to cluster the acquired 50 group atlases. Finally, one group atlas with 17 networks was acquired.```
+4. Step_4th_IndividualParcel.m
+<br>&emsp; ```Based on the acquired group atlas and the subject's specific fMRI data, we calculated the atlas for this specific subject. Finally, each subject had a loading matrix (size: 18715*17), in which the loading value quantifies the probability each vertex belonging to each network.```
+5. Step_5th_AtlasInformation_Extract.m
+<br>&emsp; ```Extract all subjects' loading matrix information into the same folder.```
+<br>&emsp; ```Also, extract the discrete atlas for each subject by categorizing each vertex to the network with the highest loading, and put them into the same folder.```
+6. Step_6th_GroupAtlas_Extract.m
+<br>&emsp; ```Extract loading matrix group atlas (the output of the script 'Step_3rd_SelRobustInit.m') and create the group discrete atlas by categorizing each vertex to the network with the highest loading.```
+7. Step_7th_Visualize_Workbench_Atlas.m
+<br>&emsp; ```Creating files for workbench visualization, including group loading map of 17 network, group hard label atlas and two specific subjects' hard label atlases.```
+8. Step_8th_Visualize_Workbench_AtlasVariability.m
+<br>&emsp; ```Calculating inter-subjects variability of loadings according to the formula: MADM=median(|x(i) - median(x)|).```
+<br>&emsp; ```Calculating the average of 17 variability brain map.```
+<br>&emsp; ```Calculating inter-subjects variability of all subjects hard label atlases according to the formula: H(x)=-sum(p(label(i))*log2(p(label(i))), i is from 1 to 17, p(label(i)) is the probability label(i) appears.```
+9. Step_10th_ViolinPlot_AtlasVariability.R
+<br>&emsp; ```Visualizing the variability of each network using violin plot.```
+
+### Step_3rd_SingleParcellation_Kong:
+Using Kong et al's single brain parcellation method ```(Kong et al., 2018, Cerebral Cortex; https://github.com/ThomasYeoLab/CBIG/tree/master/stable_projects/brain_parcellation/Kong2019_MSHBM)``` on our dataset. Then we will test the consistence between our results and Kong et al's method.
+1. Step_1st_ConvertFileFormat.m
+<br>&emsp; ```Converting .mgh file into .nii.gz file. Kong et al's method need this kind input.```
+2. Step_2nd_PrepareInput_ForGenerateProfile.m and Step_3rd_GenerateProfile.m
+<br>&emsp; ```As we have three modalities (resting-state, nback and emotion identification fMRI) and Kong et al's method needs multiple sessions data, so we just used each modality as a separate session. So, we have three sessions here.```
+```Generating the functional connectivity profiles and estimate initialization parameters.```
+3. Step_4th_PrepareInput_ForParcellation.m and Step_5th_IndividualizedParcellation.m
+<br>&emsp; ```Single parcellation for each subject. The group atlas and inter-/intra- subjects variability information was from Kong et al., paper. The parameters (https://github.com/ThomasYeoLab/CBIG/tree/master/stable_projects/brain_parcellation/Kong2019_MSHBM/examples/input) were generated by GSP dataset, which has the same scanning parameters with PNC dataset we used. We used parameters c=30 and alpha=200, which was the optimal parameters for GSP dataset reported in Kong et al., 2018 Cerebral Cortex.```
+4. Step_6th_Visualize_Workbench.m
+<br>&emsp; ```Creating the files for visualization in workbench, including one group atlas and two single subjects' atlases.```
+5. Step_7th_LabelVariability_Map.m
+<br>&emsp; ```Calculating the inter-subjects variability and creating files for visualization in workbench.```
+
+### Step_4th_Atlas_Homogeneity_Reliability:
+We evaluated the network homogeneity and reliability of the acquired atlas. 
+1. Step_1st_PrepareData_ForSpinTest.R
+<br>&emsp; ```Create input files for spin test of each single subject's atlas and group atlas. ```
+2. Step_2nd_SpinTest_PermutationCreate.m
+<br>&emsp; ```Calculate the permutated atlas data. ```
+3. Step_3th_Homogeneity_Hongming.m
+<br>&emsp; ```Calculate the homogeneity of NMF loading atlas of each single subject and test the significance using spin test. ```
+4. Step_4th_Homogeneity_HongmingGroupAtlas.m
+<br>&emsp; ```Calculate the homogeneity of NMF group loading atlas. ```
+5. Step_5th_Homogeneity_Yeo17Atlas.m
+<br>&emsp; ```Calculate the homogeneity of each subject using Yeo 17 atlas (Yeo et al., 2011, J Neurophysiol). ```
+6. Step_6th_Homogeneity_Kong.m
+<br>&emsp; ```Calculate the homogeneity of each subject using the single atlas created by MS-HBM method (Kong et al., 2018, Cerebral Cortex). ```
+7. Step_7th_Homogeneity_BarPlot.m
+<br>&emsp; ```Plot the homogeneity. ```
+8. Step_8th_ARI_HongmingGroup_Yeo17.m
+<br>&emsp; ```Calculate the adjust rand index (ARI) between NMF discrete group atlas and Yeo 17 atlas. ```
+9. Step_9th_ARI_Hongming_Kong.m
+<br>&emsp; ```Calculate the ARI between single atlas of created by NMF method and that created by MS-HBM method. ```
+
+### Step_5th_ProportionSizeEffects:
+1. Step1_NetworkProportionSize_AgeCognitionEffects.R
+<br> We examined whether the total cortical representation of each network was associated with age or executive performance. Specifically, for each network, we summed the loadings of all vertices to summarize the total cortical representation of each probabilistic network. Notably, as networks were derived in template space, this measure controls for individual differences in total surface area, which varies across development. Generalized additive model, which assesses a penalty with increasing nonlinearity to avoid overfitting the data, was used for statistics, because age effect is assumed to be non-linear. Bonferroni correction (Q < 0.05) was accounted. 
+
+### Step_6th_LoadingEffects:
+Mass-univariate associations between loading and age/executive performance of each vertex. FDR correction (Q < 0.05) was accounted.
+1. Step_1st_AgeCognitionEffects_AtlasLoading.R
+Applying GAM model to each vertex to test the age and cognition effect of network loadings. 
+2. Step_2nd_WriteEffectMap_Back_Age.m & Step_2nd_WriteEffectMap_Back_Cognition.m
+3. Step_3rd_AgeEffects_Visualize_Worrkbench.m & Step_3rd_CognitionEffects_Visualize_Workbench.m
+Both step 2nd and 3rd are for visualization of the results. 
+
+### Step_7th_PredictionAnalysis:
+Individualized prediction of brain maturity and executive function performance using brain functional topography (i.e., the pattern of whole-brain loadings or discrete labels).
+1. Step_1st_AgeCognitionPsycho_SaveMat.R
+<br>&emsp; ```Importing the demographics, motion and executive function, memory and social cognition performance into .mat file.```
+#### AtlasLoading
+The main results was in the folder 'Sorted_2FCV', in which subjects were split into two folds according to the rank of outcomes (i.e., age or executive performance). To demonstrate our split was representative, we also applied the repeated random split to validate, which was in the folder 'Random_2FCV'. 
+Here we used whole-brain loading pattern as features for prediction.
+1. Step_1st_AtlasFeature_SaveMat.m
+<br>&emsp; ```For each subject, reshaping the loading matrix (18715*17) to a vector (1*318155), then combine all subjects' vectors. So, we have a big matrix 713*318155. However, most columns are all 0, we remove these columns. Finally, we have a matrix 713*83414, with 713 subjects and 83414 features.```
+<br>&emsp; ```Removing these 0 columns or not have no impact on the final prediction accuracy, as these features are 0 for all subjects and have no contribution to the prediction. But removing them could reduce the matrix size and accelerate the computation.```
+2. Step_2nd_Prediction_2Fold_Age.py and Step_2nd_Prediction_2Fold_EFAccuracy.py
+<br>&emsp; ```Predict brain maturity and executive function (EF) performance using networks loading features acquired in the first step. Two-fold cross validation was used here. We first sorted all subjects according to the rank of the outcome (i.e., age or EF) and split the subjects into two halves, the first subset was (1st, 3rd, 5th, ...) and the second subset was (2nd, 4th, 6th, ...). Ridge regression was used to predict the behavior.```
+<br>&emsp; ```We applied permutation testing (i.e., 1,000 times) to evaluate the significance of the prediction accuracy.```
+3. Step_3rd_Prediction_Specificity_Sig_Age.m and Step_3rd_Prediction_Specificity_Sig_EFAccuracy.m
+<br>&emsp; ```Calculating the significance of the prediction accuracy based on the results of permutation testing. We controlled the covariates while calculating the correlation between actual and predicted scores.```
+4. Step_4th_Prediction_ScatterPlot_2Fold_Age.R and Step_4th_Prediction_ScatterPlot_2Fold_EFAccuracy.R
+<br>&emsp; ```Visualizing the scatter plot of the correlation between actual and predicted scores, controlling for covariates.```
+5. Step_5th_PermutationHistogram.R
+<br>&emsp; ```Displaying the histogram of the permutation testing.```
+6. Step_6th_Weight_AllSubjects_Age.py and Step_6th_Weight_AllSubjects_EFAccuracy.py
+<br>&emsp; ```Using all subjects to calculate a contribution map of prediction.```
+7. Step_7th_Weight_Visualize_Workbench_Age.m and Step_7th_Weight_Visualize_Workbench_EFAccuracy.m
+<br>&emsp; ```Creating image files of contribution map for visualization in workbench.```
+8. Step_8th_SumWeights_Age.R and Step_8th_SumWeights_EF.R
+<br>&emsp; ```Calculate the sum of the absolute weight of each network. Vertices positively associated with the outcome and vertices negatively associated with the outcome were added separately.```
+9. Step_9th_SpinTest_Input.R and Step_9th_SpinTest_RotateGroupLoadingCreate.m
+<br> Create the permuted data of the group loading map for testing the significance.  
+<br> Step_9th_Loading_AgePredictionWeights_Corr_First25_EachNetwork.R and Step_9th_Loading_EFPredictionWeights_Corr_First25_EachNetwork.R
+<br>&emsp; ```Calculate the Pearson correlation between network loading and absolute contribution weight for the highest (top 25%) contributed vertices. Spin test was applied to evaluate the significance.```
+10. Step_10th_Prrediction_2Fold_Memory.py, Step_10th_Prediction_2Fold_SocialCog.py, Step_10th_Prediction_Specificity_Sig_Memorry.m, and Step_10th_Prediction_Specificity_Sig_SocialCog.m
+<br>&emsp; ```Testing the specificity of the associations with executive performance by evaluating if functional topography could predict memory and social cognition.```
+
+#### AtlasLabel
+We used discrete atlas from NMF to predict brain maturity and executive function performance. Totally the same steps as AtlasLoading part.
+#### AtlasLabel_Kong
+We used discrete atlas from MS-HBM method to predict brain maturity and executive function performance. Totally the same steps as AtlasLoading part.
+
+### Step_8th_Corr_EvoMyelinCBF
+We calculated the Pearson correlation between topographic variability and age/cognition weight, evolutionary expansion ```(Hill et al., 2010, PNAS)```/myelin ```(Glasser and Van Essen, 2011, JN)/cerebral blood flow. Spin test ```(https://github.com/spin-test/spin-test; Alexander-Bloch et al., 2018, NeuroImage)``` was used to evaluate the significance of the correlation.
+1. Step_1st_PrepareData_ForSpinTest.R
+<br>&emsp; ```Importing variability into .csv file, which will be the input file for the spin test function.```
+2. Step_2nd_SpinTest_PermutationCreate.m
+<br>&emsp; ```Creating 1,000 permutation data of variability using spin test function.```
+3. Step_3rd_Data_Extract.m
+<br>&emsp; ```Extracting all data into a .mat file, including actual data and 1,000 permutation data of variability, age prediction weights and EF prediction weights, also including the values of evolutionary expansion, myelin, and mean CBF data.```
+4. Step_4th_MeanVariability_AgeCognitionEffects_Corr.R
+<br>&emsp; ```Calculating the Pearson correlation between variability and age or cognition prediction weights. Also calculating the correlation between variability and the 1,000 permuted age or cognition prediction weights. The P value was calculated by dividing the number of permutations that showed a higher value than the actual value for the real sample by the total number of permutations (i.e., 1,000).```
+5. Step_5th_Corr_Variability.R
+<br>&emsp; ```Calculating the correlation between variability and evolutionary expansion / myelin / cerebral blood flow, and also calculating the significance of the correlation by spin test.```
+
+## Note:
+1. g_ls.m is a funtion that will be used in the Maltab scripts here. PSOM (http://psom.simexp-lab.org/) is used for parallelization. Both g_ls.m and PSOM can also be found in our previous software PANDA (https://github.com/ZaixuCui/PANDA; https://www.nitrc.org/projects/panda).
+2. The functions folder include the functions of homogeneity calculation, fMRI data projection to surface, modalities merge, and ridge regression for both continuous variables and categorical variables.
