@@ -90,10 +90,14 @@ We evaluated the network homogeneity and reliability of the acquired atlas.
 <br>&emsp; ```Calculate the adjust rand index (ARI) between NMF discrete group atlas and Yeo 17 atlas. ```
 9. Step_9th_ARI_Hongming_Kong.m
 <br>&emsp; ```Calculate the ARI between single atlas of created by NMF method and that created by MS-HBM method. ```
+10. Step_10th_ARIMatrix_HistogramPlot.R & Step_10th_ARIMatrix_Plot.py
+<br>&emsp; ```Plot the within-subject similarity and between-subject similarity of parcellations from the two methods.```
 
 ### Step_5th_ProportionSizeEffects:
-1. Step1_NetworkProportionSize_AgeCognitionEffects.R
-<br> We examined whether the total cortical representation of each network was associated with age or executive performance. Specifically, for each network, we summed the loadings of all vertices to summarize the total cortical representation of each probabilistic network. Notably, as networks were derived in template space, this measure controls for individual differences in total surface area, which varies across development. Generalized additive model, which assesses a penalty with increasing nonlinearity to avoid overfitting the data, was used for statistics, because age effect is assumed to be non-linear. Bonferroni correction (Q < 0.05) was accounted. 
+1. Step_1st_NetworkProportionSize_AgeCognitionEffects.R
+<br>&emsp; ```We examined whether the total cortical representation of each network was associated with age or executive performance. Specifically, for each network, we summed the loadings of all vertices to summarize the total cortical representation of each probabilistic network. Notably, as networks were derived in template space, this measure controls for individual differences in total surface area, which varies across development. Generalized additive model, which assesses a penalty with increasing nonlinearity to avoid overfitting the data, was used for statistics, because age effect is assumed to be non-linear. Bonferroni correction (Q < 0.05) was accounted.``` 
+2. Step_2nd_Corr_NetworkVariability_EffectSize.R
+<br>&emsp; ```Calculating the correlation between the network variability and effect size across the 17 netowrks.```
 
 ### Step_6th_LoadingEffects:
 Mass-univariate associations between loading and age/executive performance of each vertex. FDR correction (Q < 0.05) was accounted.
