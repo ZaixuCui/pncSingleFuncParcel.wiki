@@ -55,18 +55,18 @@ Here, step1 to step4 are codes for single brain functional parcellation ```(Li e
 <br>&emsp; ```Single parcellation into 7 networks for validation analysis.```
 
 ### Step_3rd_SingleParcellation_Kong:
-Using Kong et al's single brain parcellation method ```(Kong et al., 2018, Cerebral Cortex; https://github.com/ThomasYeoLab/CBIG/tree/master/stable_projects/brain_parcellation/Kong2019_MSHBM)``` on our dataset. Then we will test the consistence between our results and Kong et al's method.
+Using MS-HBM single brain parcellation method ```(Kong et al., 2018, Cerebral Cortex; https://github.com/ThomasYeoLab/CBIG/tree/master/stable_projects/brain_parcellation/Kong2019_MSHBM)``` on our dataset. Then we will test the consistence between our results and MS-HBM method.
 1. Step_1st_MaskTimeSeries.m
 <br>&emsp; ```Masking the time series data using the SNR mask.```
 2. Step_2nd_ConvertFileFormat.m
-<br>&emsp; ```Converting .mgh file into .nii.gz file. Kong et al's method need this kind input.```
+<br>&emsp; ```Converting .mgh file into .nii.gz file. MS-HBM method need this kind input.```
 3. Step_3rd_PrepareInput_ForGenerateProfile.m & Step_4th_1_GenerateProfile.m & Step_4th_2_AverageProfile_IniParams.m
-<br>&emsp; ```As we have three fMRI runs and Kong et al's method needs multiple sessions data, so we used each run as a separate session.```
+<br>&emsp; ```As we have three fMRI runs and MS-HBM method needs multiple sessions data, so we used each run as a separate session.```
 ```Generating the functional connectivity profiles and estimate initialization parameters (i.e., group atlas, inter-/intra- subjects variability).```
 4. Step_5th_PrepareInput_ForParcellation.m and Step_6th_IndividualizedParcellation.m
 <br>&emsp; ```Single parcellation for each subject. We used parameters c=30 and alpha=200, which was the optimal parameters for GSP dataset reported in Kong et al., 2018 Cerebral Cortex. GSP dataset had the same scanning parameters with PNC dataset we used. ```
 5. Step_7th_NetworkNaming_Yeo.m
-<br>&emsp; ```Calculating the overlap between our networks with Yeo atlas.```
+<br>&emsp; ```Calculating the overlap between MS-HBM networks atlas with Yeo atlas.```
 6. Step_8th_Visualize_Workbench.m
 <br>&emsp; ```Creating the atlas files for visualization in workbench.```
 7. Step_9th_LabelVariability_Map.m
