@@ -110,6 +110,7 @@ Mass-univariate associations between loading and age/executive performance of ea
 4. Step_4th_Corr_NetworkVariability_EffectSize.R
 <br>&emsp; ```Calculating the correlation between the median across-subject network variability and number of significant vertices (FDR q < 0.05) across the 17 networks.```
 5. Step_5th_Loading_AgeZ_Corr_EachNetwork_PositiveZ_FDR.R
+<br>&emsp; ```For each network, calculating the correlation between the network loading and positive association strength (Z statistical value) across the significant vertices (FDR q < 0.05).```
 
 ### Step_7th_PredictionAnalysis:
 Individualized prediction of brain maturity and executive function performance using brain functional topography (i.e., the pattern of whole-brain loadings or discrete labels).
