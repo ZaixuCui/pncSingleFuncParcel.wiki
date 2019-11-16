@@ -97,18 +97,18 @@ We evaluated the network homogeneity and reliability of the acquired atlas.
 
 ### Step_5th_ProportionSizeEffects:
 1. Step_1st_NetworkProportionSize_AgeCognitionEffects.R
-<br>&emsp; ```We examined whether the total cortical representation of each network was associated with age or executive performance. Specifically, for each network, we summed the loadings of all vertices to summarize the total cortical representation of each probabilistic network. Notably, as networks were derived in template space, this measure controls for individual differences in total surface area, which varies across development. Generalized additive model, which assesses a penalty with increasing nonlinearity to avoid overfitting the data, was used for statistics, because age effect is assumed to be non-linear. Bonferroni correction (Q < 0.05) was accounted.``` 
-2. Step_2nd_Corr_NetworkVariability_EffectSize.R
-<br>&emsp; ```Calculating the correlation between the network variability and effect size across the 17 netowrks.```
+<br>&emsp; ```We examined whether the total cortical representation of each network was associated with age or executive performance. Specifically, for each network, we summed the loadings of all vertices to summarize the total cortical representation of each probabilistic network. Notably, as networks were derived in template space, this measure controls for individual differences in total surface area, which varies across development. As brain development is known to be a nonlinear process (Blakemore, 2012; Grayson and Fair, 2017; Tamnes et al., 2017), we used general additive models (GAMs; Wood (2004)) to capture both linear and nonlinear associations with age. Within each GAM, age was modeled using a penalized spline, while covarying for sex and in-scanner motion. When testing the associations with executive performance, we further controlled for a spline of age. Bonferroni correction (Q < 0.05) was accounted.``` 
 
 ### Step_6th_LoadingEffects:
 Mass-univariate associations between loading and age/executive performance of each vertex. FDR correction (Q < 0.05) was accounted.
 1. Step_1st_AgeCognitionEffects_AtlasLoading.R
-<br>&emsp; ```Applying GAM model to each vertex to test the age and cognition effect of network loadings.```
+<br>&emsp; ```For each network, applying GAM model to each vertex to test the age and cognition effect of network loadings.```
 2. Step_2nd_WriteEffectMap_Workbench_Age.m & Step_2nd_WriteEffectMap_Workbench_EF.m
 <br>&emsp; ```Creating the workbench file to visualizing both age and EF effects.```
-3. Step_3th_NetworkLoading_Young_Old.m
-<br>&emsp; ```Comparing the atlas between young group and old group.```
+3. Step_3rd_NetworkLoading_Youngest_Oldest.m
+<br>&emsp; ```Comparing the average atlas between young group (100 youngest subjects) and old group (100 oldest subjects) and extracting the difference between them.```
+4. Step_4th_Corr_NetworkVariability_EffectSize.R
+<br>&emsp; ```Calculating the correlation between the median across-subject network variability and number of significant vertices (FDR q < 0.05) across the 17 networks.```
 
 ### Step_7th_PredictionAnalysis:
 Individualized prediction of brain maturity and executive function performance using brain functional topography (i.e., the pattern of whole-brain loadings or discrete labels).
