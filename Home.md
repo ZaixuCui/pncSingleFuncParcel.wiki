@@ -152,17 +152,21 @@ We used discrete atlas from MS-HBM method to predict brain maturity and executiv
 We used the network loading from 7 networks parcellation to predict brain maturity and executive function performance. Totally the same steps as AtlasLoading
 
 ### Step_8th_Corr_EvoMyelinCBF
-We calculated the Pearson correlation between topographic variability and age/cognition weight, evolutionary expansion ```(Hill et al., 2010, PNAS)```/myelin ```(Glasser and Van Essen, 2011, JN)/cerebral blood flow. Spin test ```(https://github.com/spin-test/spin-test; Alexander-Bloch et al., 2018, NeuroImage)``` was used to evaluate the significance of the correlation.
+We calculated the Pearson correlation between topographic variability and age/cognition prediction weights, evolutionary expansion ```(Hill et al., 2010, PNAS)```/myelin ```(Glasser and Van Essen, 2011, JN)/cerebral blood flow. We also tested the correlation between age/cognition prediction weights and the three organization maps. Spin test ```(https://github.com/spin-test/spin-test; Alexander-Bloch et al., 2018, NeuroImage)``` was used to evaluate the significance of the correlation.
 1. Step_1st_PrepareData_ForSpinTest.R
 <br>&emsp; ```Importing variability into .csv file, which will be the input file for the spin test function.```
 2. Step_2nd_SpinTest_PermutationCreate.m
-<br>&emsp; ```Creating 1,000 permutation data of variability using spin test function.```
+<br>&emsp; ```Creating 1,000 permutation data of network variability, age prediction weights and cognition prediction weights using spin test function.```
 3. Step_3rd_Data_Extract.m
 <br>&emsp; ```Extracting all data into a .mat file, including actual data and 1,000 permutation data of variability, age prediction weights and EF prediction weights, also including the values of evolutionary expansion, myelin, and mean CBF data.```
 4. Step_4th_MeanVariability_AgeCognitionEffects_Corr.R
 <br>&emsp; ```Calculating the Pearson correlation between variability and age or cognition prediction weights. Also calculating the correlation between variability and the 1,000 permuted age or cognition prediction weights. The P value was calculated by dividing the number of permutations that showed a higher value than the actual value for the real sample by the total number of permutations (i.e., 1,000).```
-5. Step_5th_Corr_Variability.R
-<br>&emsp; ```Calculating the correlation between variability and evolutionary expansion / myelin / cerebral blood flow, and also calculating the significance of the correlation by spin test.```
+5. Step_5th_1_Corr_Variability_EvoMyelinCBF.R
+<br>&emsp; ```Calculating the correlation between network variability and evolutionary expansion / myelin / cerebral blood flow, and also calculating the significance of the correlation by spin test.```
+6. Step_5th_2_Corr_AgePredictionWeights_EvoMyelinCBF.R & Step_5th_3_Corr_EFPredictionWeights_EvoMyelinCBF.R
+<br>&emsp; ```Calculating the correlation between age/cognition prediction weights and evolutionary expansion / myelin / cerebral blood flow, and also calculating the significance of the correlation by spin test.```
+7. Step_6th_Corr_MyelinCBF
+<br>&emsp; ```Calculating the correlation among the three organization maps, including evolutionary expansion, myelin and cerebral blood flow.
 
 ## Note:
 1. g_ls.m is a funtion that will be used in the Maltab scripts here. PSOM (http://psom.simexp-lab.org/) is used for parallelization. Both g_ls.m and PSOM can also be found in our previous software PANDA (https://github.com/ZaixuCui/PANDA; https://www.nitrc.org/projects/panda).
