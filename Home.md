@@ -1,7 +1,7 @@
 Welcome to the pncSingleFuncParcel wiki!
 
 ## Abstract:
-The spatial distribution of large-scale functional networks on the anatomic cortex differs between individuals, and is particularly variable in networks responsible for executive function. However, it remains unknown how this functional topography evolves in development and supports cognition. Capitalizing upon advances in machine learning and a large sample of youth (n=693, ages 8-23y) imaged with 27 minutes of high-quality fMRI data, we delineate how functional topography evolves during youth. We found that the functional topography of association networks is refined with age, allowing accurate prediction of an unseen individual’s brain maturity. Furthermore, the cortical representation of executive networks predicts individual differences in executive function. Finally, variability of functional topography is  associated with fundamental properties of brain organization including evolutionary expansion, cortical myelination, and cerebral blood flow. Our results emphasize the importance of considering both the plasticity and diversity of functional neuroanatomy during development, and suggest advances in personalized therapeutics. 
+The spatial distribution of large-scale functional networks on the anatomic cortex differs between individuals, and is particularly variable in association networks that are responsible for higher-order cognitive functions. However, it remains unknown how this functional topography evolves in development and supports cognition. Capitalizing upon advances in machine learning and a large sample of youth (n = 693, ages 8-23y) imaged with 27 minutes of high-quality fMRI data, we delineate how functional topography evolves during youth. We found that the functional topography of association networks is refined with age, allowing accurate prediction of an unseen individual’s brain maturity. Furthermore, the cortical representation of association networks predicts individual differences in executive function. Finally, variability of functional topography is  associated with fundamental properties of brain organization including evolutionary expansion, cortical myelination, and cerebral blood flow. Our results emphasize the importance of considering both the plasticity and diversity of functional neuroanatomy during development, and suggest advances in personalized therapeutics. 
 
 
 ## Run the codes according to the order:
@@ -18,9 +18,11 @@ The spatial distribution of large-scale functional networks on the anatomic cort
 5. Step_5th_MergeModalities.m
 <br>&emsp; ```Merging the three functional MRI runs across time points.```
 6. Step_6th_tSNRMask_1_ExtractSignal.m; Step_6th_tSNRMask_2_ProjectSurface.m; Step_6th_tSNRMask_3_ModeNorm_Thresh.m
+<br>&emsp; ```According to previous literatures (Ojemann et al., NeuroImage, 1997; Wig et al., NeuroImage, 2014), we used the procedures below.```
 <br>&emsp; ```1. Extracting the first frame of acquisition (post-steady state magnetization) of the three runs of all subjects.```
 <br>&emsp; ```2. Projecting the acquired data to the surface.```
 <br>&emsp; ```3. Normalizing the acquired average BOLD data to a mode of 1000 and create a mask removing the regions with low SNR (signal < 800).```
+
 
 ### Step_2nd_SingleParcellation:
 Here, step1 to step4 are codes for single brain functional parcellation ```(Li et al., 2017, NeuroImage)```. See ```https://github.com/hmlicas/Collaborative_Brain_Decomposition``` for the codes of single parcellation. To better compare with other methods ```(Yeo et al., 2011, J Neurophysiol; Kong et al., 2018, Cerebral Cortex)```, we parcellated the brain into 17 networks.
