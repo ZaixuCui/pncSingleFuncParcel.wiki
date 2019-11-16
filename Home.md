@@ -68,9 +68,9 @@ Using Kong et al's single brain parcellation method ```(Kong et al., 2018, Cereb
 5. Step_7th_NetworkNaming_Yeo.m
 <br>&emsp; ```Naming the networks using Yeo 17 networks.```
 6. Step_8th_Visualize_Workbench.m
-<br>&emsp; ```Creating the files for visualization in workbench, including one group atlas and two single subjects' atlases.```
+<br>&emsp; ```Creating the atlas files for visualization in workbench.```
 7. Step_9th_LabelVariability_Map.m
-<br>&emsp; ```Calculating the inter-subjects variability and creating files for visualization in workbench.```
+<br>&emsp; ```Calculating the across-subjects variability and creating files for visualization in workbench.```
 
 ### Step_4th_Atlas_Homogeneity_Reliability:
 We evaluated the network homogeneity and reliability of the acquired atlas. 
