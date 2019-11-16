@@ -39,7 +39,7 @@ Here, step1 to step4 are codes for single brain functional parcellation ```(Li e
 <br>&emsp; ```Also, extracting the discrete atlas for each subject by categorizing each vertex to the network with the highest loading, and put them into the same folder.```
 6. Step_6th_GroupAtlas_Extract.m
 <br>&emsp; ```Extracting loading matrix group atlas (the output of the script 'Step_3rd_SelRobustInit.m') and create the group discrete atlas by categorizing each vertex to the network with the highest loading.```
-7. Step_7th_NetworkNaming_Yeo17.m
+7. Step_7th_NetworkNaming_Yeo.m
 <br>&emsp; ```Calculating the overlap between our networks with Yeo atlas.```
 8. Step_8th_Visualize_Workbench_Atlas.m
 <br>&emsp; ```Creating files for workbench visualization, including group loading map of 17 network, group hard label atlas and two specific subjects' hard label atlases.```
@@ -66,7 +66,7 @@ Using Kong et al's single brain parcellation method ```(Kong et al., 2018, Cereb
 4. Step_5th_PrepareInput_ForParcellation.m and Step_6th_IndividualizedParcellation.m
 <br>&emsp; ```Single parcellation for each subject. We used parameters c=30 and alpha=200, which was the optimal parameters for GSP dataset reported in Kong et al., 2018 Cerebral Cortex. GSP dataset had the same scanning parameters with PNC dataset we used. ```
 5. Step_7th_NetworkNaming_Yeo.m
-<br>&emsp; ```Naming the networks using Yeo 17 networks.```
+<br>&emsp; ```Calculating the overlap between our networks with Yeo atlas.```
 6. Step_8th_Visualize_Workbench.m
 <br>&emsp; ```Creating the atlas files for visualization in workbench.```
 7. Step_9th_LabelVariability_Map.m
