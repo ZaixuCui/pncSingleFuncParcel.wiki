@@ -74,26 +74,26 @@ Using MS-HBM single brain parcellation method ```(Kong et al., 2018, Cerebral Co
 
 ### Step_4th_Atlas_Homogeneity_Reliability:
 We evaluated the network homogeneity and reliability of the acquired atlas. 
-1. Step_1st_PrepareData_ForSpinTest.R
-<br>&emsp; ```Create input files for spin test of each single subject's atlas and group atlas. ```
-2. Step_2nd_SpinTest_PermutationCreate.m
-<br>&emsp; ```Calculate the permutated atlas data. ```
-3. Step_3th_Homogeneity_Hongming.m
-<br>&emsp; ```Calculate the homogeneity of NMF loading atlas of each single subject and test the significance using spin test. ```
-4. Step_4th_Homogeneity_HongmingGroupAtlas.m
-<br>&emsp; ```Calculate the homogeneity of NMF group loading atlas. ```
-5. Step_5th_Homogeneity_Yeo17Atlas.m
-<br>&emsp; ```Calculate the homogeneity of each subject using Yeo 17 atlas (Yeo et al., 2011, J Neurophysiol). ```
-6. Step_6th_Homogeneity_Kong.m
-<br>&emsp; ```Calculate the homogeneity of each subject using the single atlas created by MS-HBM method (Kong et al., 2018, Cerebral Cortex). ```
-7. Step_7th_Homogeneity_BarPlot.m
-<br>&emsp; ```Plot the homogeneity. ```
+1. Step_1st_Homogeneity_Hongming.m
+<br>&emsp; ```Calculating the homogeneity of NMF loading atlas of each single subject. ```
+2. Step_2nd_Homogeneity_HongmingGroupAtlas.m
+<br>&emsp; ```Calculating the homogeneity of NMF group loading atlas. ```
+3. Step_3rd_Homogeneity_Yeo17Atlas.m
+<br>&emsp; ```Calculating the homogeneity of each subject using Yeo 17 atlas (Yeo et al., 2011, J Neurophysiol). ```
+4. Step_4th_Homogeneity_Kong.m
+<br>&emsp; ```Calculating the homogeneity of the single atlas created by MS-HBM method (Kong et al., 2018, Cerebral Cortex) for each single subject. ```
+5. Step_5th_Homogeneity_BarPlot.m
+<br>&emsp; ```Plotting the homogeneity. ```
+6. Step_6th_PrepareData_ForSpinTest.R
+<br>&emsp; ```Creating input files for spin test of each single subject's atlas and group atlas. ```
+7. Step_7th_SpinTest_PermutationCreate.m
+<br>&emsp; ```Creating the permutated atlas data by spin test. ```
 8. Step_8th_ARI_HongmingGroup_Yeo17.m
-<br>&emsp; ```Calculate the adjust rand index (ARI) between NMF discrete group atlas and Yeo 17 atlas. ```
+<br>&emsp; ```Calculating the adjust rand index (ARI) between NMF discrete group atlas and Yeo 17 atlas, and testing the significance of the ARI. ```
 9. Step_9th_ARI_Hongming_Kong.m
-<br>&emsp; ```Calculate the ARI between single atlas of created by NMF method and that created by MS-HBM method. ```
+<br>&emsp; ```Calculating the ARI between single atlas of created by NMF method and that created by MS-HBM method, and testing the significance of the ARI. ```
 10. Step_10th_ARIMatrix_HistogramPlot.R & Step_10th_ARIMatrix_Plot.py
-<br>&emsp; ```Plot the within-subject similarity and between-subject similarity of parcellations from the two methods.```
+<br>&emsp; ```Plotting the within-subject similarity and between-subject similarity of the parcellations from the two methods.```
 
 ### Step_5th_ProportionSizeEffects:
 1. Step_1st_NetworkProportionSize_AgeCognitionEffects.R
