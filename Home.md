@@ -39,8 +39,8 @@ Here, step1 to step4 are codes for single brain functional parcellation ```(Li e
 <br>&emsp; ```Also, extracting the discrete atlas for each subject by categorizing each vertex to the network with the highest loading, and put them into the same folder.```
 6. Step_6th_GroupAtlas_Extract.m
 <br>&emsp; ```Extracting loading matrix group atlas (the output of the script 'Step_3rd_SelRobustInit.m') and create the group discrete atlas by categorizing each vertex to the network with the highest loading.```
-7. Step_7th_NetworkNaming_Yeo17.m & Step_7th_NetworkNaming_Power.m
-<br>&emsp; ```Calculating the overlap between our networks with Yeo17 and Power atlas.```
+7. Step_7th_NetworkNaming_Yeo17.m
+<br>&emsp; ```Calculating the overlap between our networks with Yeo atlas.```
 8. Step_8th_Visualize_Workbench_Atlas.m
 <br>&emsp; ```Creating files for workbench visualization, including group loading map of 17 network, group hard label atlas and two specific subjects' hard label atlases.```
 8. Step_9th_1_Visualize_Workbench_AtlasVariability.m
