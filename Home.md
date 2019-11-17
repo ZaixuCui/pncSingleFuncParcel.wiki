@@ -157,11 +157,16 @@ Using repeated (i.e., 100 times) random-split 2F-CV for evaluation of prediction
 11. Step_11th_1_Histogram_Motion.R & Step_11th_2_Histogram_500LeastMotion.R & Step_11th_3_Histogram_RegressMotion.R
 <br>&emsp; ```Displaying the histogram of the permutation testing.```
 
+##### 3rd_Sorted_2FCV_Validation & 4th_Random_2FCV_Validation
+<br>&emsp; ```We predicted brain maturity and executive performance using association networks and sensorimotor networks separately. Association networks included networks 1, 3, 5, 7, 8, 9, 12, 14, 15, 17. Sensorimotor networks included networks 2, 4, 6, 10, 11, 13, 16. We also used both sorted 2F-CV and repeated (i.e., 100 times) random 2F-CV to evaluate the model.```
+
 #### AtlasLabel
 We used discrete atlas from NMF to predict brain maturity and executive function performance. Totally the same steps as AtlasLoading part.
+
 #### AtlasLabel_Kong
 We used discrete atlas from MS-HBM method to predict brain maturity and executive function performance. Totally the same steps as AtlasLoading part.
-### AtlasLoading_7Networks
+
+#### AtlasLoading_7Networks
 We used the network loading from 7 networks parcellation to predict brain maturity and executive function performance. Totally the same steps as AtlasLoading
 
 ### Step_8th_Corr_EvoMyelinCBF
