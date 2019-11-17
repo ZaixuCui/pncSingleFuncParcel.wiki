@@ -151,8 +151,11 @@ Using repeated (i.e., 100 times) random-split 2F-CV for evaluation of prediction
 8. Step_8th_Prediction_Specificity_Sig_Memory_RandomCV.m & Step_8th_Prediction_Specificity_Sig_SocialCog_RandomCV & Step_8th_Prediction_Specificity_Motion_RandomCV.m
 <br>&emsp; ```Calculating the significance of the prediction accuracy using permutation testing for memory, social cognition and motion.```
 9. Step_9th_1_Prediction_2Fold_500LeastMotion.py & Step_9th_2_Prediction_2Fold_Age_RegressMotion.py & Step_9th_3_Prediction_2Fold_Motion_RegressMotion.py
-
-
+<br>&emsp; ```1) Selecting the 500 subjects with the least head motion. With these subjects, we used functional network topography to predict motion parameter and brain maturity. 2) The features that regress out the motion cannot prediction motion, but can still predict brain maturity with almost the same prediction accuracy with our main results.```
+10. Step_10th_1_Prediction_Specificity_Sig_500LeastMotion.m & Step_10th_2_Prediction_Specificity_Sig_Age_RegressMotion.m & Step_10th_3_Prediction_Specificity_Sig_Motion_RegressMotion.m
+<br>&emsp; ```Calculating the significance of the prediction accuracy using permutation testing.```
+11. Step_11th_1_Histogram_Motion.R & Step_11th_2_Histogram_500LeastMotion.R & Step_11th_3_Histogram_RegressMotion.R
+<br>&emsp; ```Displaying the histogram of the permutation testing.```
 
 #### AtlasLabel
 We used discrete atlas from NMF to predict brain maturity and executive function performance. Totally the same steps as AtlasLoading part.
