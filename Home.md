@@ -117,11 +117,11 @@ Individualized prediction of brain maturity and executive function performance u
 1. Step_1st_AgeCognitionPsycho_SaveMat.R
 <br>&emsp; ```Importing the demographics, motion and executive function, memory and social cognition performance into .mat file.```
 #### AtlasLoading
-The main results was in the folder 'Sorted_2FCV', in which subjects were split into two folds according to the rank of outcomes (i.e., age or executive performance). To demonstrate our split was representative, we also applied the repeated random split to validate, which was in the folder 'Random_2FCV'. 
-Here we used whole-brain loading pattern as features for prediction.
+##### 1st_Sorted_2FCV
+Subjects were split into two folds according to the rank of outcomes (i.e., age or executive performance). 
 1. Step_1st_AtlasFeature_SaveMat.m
-<br>&emsp; ```For each subject, reshaping the loading matrix (18715*17) to a vector (1*318155), then combine all subjects' vectors. So, we have a big matrix 713*318155. However, most columns are all 0, we remove these columns. Finally, we have a matrix 713*83414, with 713 subjects and 83414 features.```
-<br>&emsp; ```Removing these 0 columns or not have no impact on the final prediction accuracy, as these features are 0 for all subjects and have no contribution to the prediction. But removing them could reduce the matrix size and accelerate the computation.```
+<br>&emsp; ```For each subject, reshaping the loading matrix (17734*17) to a vector (1*301478), then combine all subjects' vectors. So, we have a big matrix 713*301478. However, most columns are all 0, we remove these columns. Finally, we have a matrix 713*78068, with 713 subjects and 78068 features.```
+<br>&emsp; ```Removing these 0 columns or not has no impact on the final prediction accuracy, as these features are 0 for all subjects and have no contribution to the prediction. But removing them could reduce the matrix size and accelerate the computation.```
 2. Step_2nd_Prediction_2Fold_Age.py and Step_2nd_Prediction_2Fold_EFAccuracy.py
 <br>&emsp; ```Predict brain maturity and executive function (EF) performance using networks loading features acquired in the first step. Two-fold cross validation was used here. We first sorted all subjects according to the rank of the outcome (i.e., age or EF) and split the subjects into two halves, the first subset was (1st, 3rd, 5th, ...) and the second subset was (2nd, 4th, 6th, ...). Ridge regression was used to predict the behavior.```
 <br>&emsp; ```We applied permutation testing (i.e., 1,000 times) to evaluate the significance of the prediction accuracy.```
@@ -143,6 +143,9 @@ Here we used whole-brain loading pattern as features for prediction.
 <br>&emsp; ```Calculate the Pearson correlation between network loading and absolute contribution weight for the highest (top 25%) contributed vertices. Spin test was applied to evaluate the significance.```
 10. Step_10th_Prrediction_2Fold_Memory.py, Step_10th_Prediction_2Fold_SocialCog.py, Step_10th_Prediction_Specificity_Sig_Memorry.m, and Step_10th_Prediction_Specificity_Sig_SocialCog.m
 <br>&emsp; ```Testing the specificity of the associations with executive performance by evaluating if functional topography could predict memory and social cognition.```
+
+To demonstrate our split was representative, we also applied the repeated random split to validate, which was in the folder 'Random_2FCV'. 
+Here we used whole-brain loading pattern as features for prediction.
 
 #### AtlasLabel
 We used discrete atlas from NMF to predict brain maturity and executive function performance. Totally the same steps as AtlasLoading part.
