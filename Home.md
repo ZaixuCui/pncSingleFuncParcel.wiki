@@ -136,6 +136,14 @@ Subjects were split into two folds according to the rank of outcomes (i.e., age 
 Using repeated (i.e., 100 times) random-split 2F-CV for evaluation of prediction performance.
 1. Step_1st_Prediction_2Fold_Age_RandomCV.py & Step_1st_Prediction_2Fold_EFAccuracy_RandomCV.py
 <br>&emsp; ```Predict brain maturity and executive function (EF) performance. Repeated (i.e., 100 times) random-split 2F-CV was used here. Average prediction accuracy (i.e., correlation r and MAE) across the 100 repeataions was reported.```
+2. Step_2nd_Prediction_Specificity_Age_RandomCV.m & Step_2nd_Prediction_Specificity_EFAccuracy_RandomCV.m
+<br>&emsp; ```Calculating the significance of the prediction accuracy based on the results of permutation testing. We controlled the covariates while calculating the correlation between actual and predicted scores.```
+3. Step_3rd_Histogram_Age.R & Step_3rd_Histogram_EFAccuracy.R
+<br>&emsp; ```Displaying the histogram of the permutation testing.```
+4. Step_4th_Weight_Visualize_Workbench_Age_RandomCV.m & Step_4th_Weight_Visualize_Workbench_EFAccuracy_RandomCV.m
+<br>&emsp; ```As random 2F-CV was repeated 100 times, 200 weight maps were created for both age and EF prediction. We averaged these 200 weight maps and created files to visualize in workbench.```
+5. Step_5th_SumWeights_Age.R & Step_5th_SumWeights_EF.R
+<br>&emsp; ```For each network, we summed the positive weights and negative weights separately for both age prediction weight map and EF prediction weight map.```
 
 6. Step_6th_Weight_AllSubjects_Age.py and Step_6th_Weight_AllSubjects_EFAccuracy.py
 <br>&emsp; ```Using all subjects to calculate a contribution map of prediction.```
