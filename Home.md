@@ -131,6 +131,12 @@ Subjects were split into two folds according to the rank of outcomes (i.e., age 
 <br>&emsp; ```Visualizing the scatter plot of the correlation between actual and predicted scores, controlling for covariates.```
 5. Step_5th_PermutationHistogram.R
 <br>&emsp; ```Displaying the histogram of the permutation testing.```
+
+##### 2nd_Random_2FCV
+Using repeated (i.e., 100 times) random-split 2F-CV for evaluation of prediction performance.
+1. Step_1st_Prediction_2Fold_Age_RandomCV.py & Step_1st_Prediction_2Fold_EFAccuracy_RandomCV.py
+<br>&emsp; ```Predict brain maturity and executive function (EF) performance. Repeated (i.e., 100 times) random-split 2F-CV was used here. Average prediction accuracy (i.e., correlation r and MAE) across the 100 repeataions was reported.```
+
 6. Step_6th_Weight_AllSubjects_Age.py and Step_6th_Weight_AllSubjects_EFAccuracy.py
 <br>&emsp; ```Using all subjects to calculate a contribution map of prediction.```
 7. Step_7th_Weight_Visualize_Workbench_Age.m and Step_7th_Weight_Visualize_Workbench_EFAccuracy.m
