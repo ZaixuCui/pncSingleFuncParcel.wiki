@@ -137,29 +137,22 @@ Using repeated (i.e., 100 times) random-split 2F-CV for evaluation of prediction
 1. Step_1st_Prediction_2Fold_Age_RandomCV.py & Step_1st_Prediction_2Fold_EFAccuracy_RandomCV.py
 <br>&emsp; ```Predict brain maturity and executive function (EF) performance. Repeated (i.e., 100 times) random-split 2F-CV was used here. Average prediction accuracy (i.e., correlation r and MAE) across the 100 repeataions was reported.```
 2. Step_2nd_Prediction_Specificity_Age_RandomCV.m & Step_2nd_Prediction_Specificity_EFAccuracy_RandomCV.m
-<br>&emsp; ```Calculating the significance of the prediction accuracy based on the results of permutation testing. We controlled the covariates while calculating the correlation between actual and predicted scores.```
+<br>&emsp; ```Calculating the significance of the prediction accuracy using permutation testing. We controlled the covariates while calculating the correlation between actual and predicted scores.```
 3. Step_3rd_Histogram_Age.R & Step_3rd_Histogram_EFAccuracy.R
 <br>&emsp; ```Displaying the histogram of the permutation testing.```
 4. Step_4th_Weight_Visualize_Workbench_Age_RandomCV.m & Step_4th_Weight_Visualize_Workbench_EFAccuracy_RandomCV.m
 <br>&emsp; ```As random 2F-CV was repeated 100 times, 200 weight maps were created for both age and EF prediction. We averaged these 200 weight maps and created files to visualize in workbench.```
 5. Step_5th_SumWeights_Age.R & Step_5th_SumWeights_EF.R
 <br>&emsp; ```For each network, we summed the positive weights and negative weights separately for both age prediction weight map and EF prediction weight map.```
+6. Step_6th_Loading_AgePredictionWeights_Corr_First25_EachNetwork_PositiveWeight.R
+<br>&emsp; ```By visualizing the first 25% features with the highest absolute contribution weight, we observed that the vertices with positive weight and contributed the most to the age prediction tended to be located at the border of the network. Here, we tested this observation by correlating the network loadings and positive contribution weight across the vertices for each network.```
+7. Step_7th_Prediction_2Fold_Memory_RandomCV.py & Step_7th_Prediction_2Fold_SocialCog_RandomCV.py & Step_7th_Prediction_2Fold_Motion_RandomCV.py 
+<br>&emsp; ```Testing if functional network topography can predict the memory, social cognition accuracy and motion parameter.```
+8. Step_8th_Prediction_Specificity_Sig_Memory_RandomCV.m & Step_8th_Prediction_Specificity_Sig_SocialCog_RandomCV & Step_8th_Prediction_Specificity_Motion_RandomCV.m
+<br>&emsp; ```Calculating the significance of the prediction accuracy using permutation testing for memory, social cognition and motion.```
+9. Step_9th_1_Prediction_2Fold_500LeastMotion.py & Step_9th_2_Prediction_2Fold_Age_RegressMotion.py & Step_9th_3_Prediction_2Fold_Motion_RegressMotion.py
 
-6. Step_6th_Weight_AllSubjects_Age.py and Step_6th_Weight_AllSubjects_EFAccuracy.py
-<br>&emsp; ```Using all subjects to calculate a contribution map of prediction.```
-7. Step_7th_Weight_Visualize_Workbench_Age.m and Step_7th_Weight_Visualize_Workbench_EFAccuracy.m
-<br>&emsp; ```Creating image files of contribution map for visualization in workbench.```
-8. Step_8th_SumWeights_Age.R and Step_8th_SumWeights_EF.R
-<br>&emsp; ```Calculate the sum of the absolute weight of each network. Vertices positively associated with the outcome and vertices negatively associated with the outcome were added separately.```
-9. Step_9th_SpinTest_Input.R and Step_9th_SpinTest_RotateGroupLoadingCreate.m
-<br> Create the permuted data of the group loading map for testing the significance.  
-<br> Step_9th_Loading_AgePredictionWeights_Corr_First25_EachNetwork.R and Step_9th_Loading_EFPredictionWeights_Corr_First25_EachNetwork.R
-<br>&emsp; ```Calculate the Pearson correlation between network loading and absolute contribution weight for the highest (top 25%) contributed vertices. Spin test was applied to evaluate the significance.```
-10. Step_10th_Prrediction_2Fold_Memory.py, Step_10th_Prediction_2Fold_SocialCog.py, Step_10th_Prediction_Specificity_Sig_Memorry.m, and Step_10th_Prediction_Specificity_Sig_SocialCog.m
-<br>&emsp; ```Testing the specificity of the associations with executive performance by evaluating if functional topography could predict memory and social cognition.```
 
-To demonstrate our split was representative, we also applied the repeated random split to validate, which was in the folder 'Random_2FCV'. 
-Here we used whole-brain loading pattern as features for prediction.
 
 #### AtlasLabel
 We used discrete atlas from NMF to predict brain maturity and executive function performance. Totally the same steps as AtlasLoading part.
