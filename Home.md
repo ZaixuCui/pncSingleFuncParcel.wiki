@@ -170,7 +170,7 @@ We used discrete atlas from MS-HBM method to predict brain maturity and executiv
 We used the network loading of 7 networks parcellation from NMF method to predict brain maturity and executive function performance. Totally the same steps as AtlasLoading
 
 ### Step_8th_Corr_EvoMyelinCBF
-We calculated the Pearson correlation between topographic variability and age/cognition prediction weights, evolutionary expansion ```(Hill et al., 2010, PNAS)```/myelin ```(Glasser and Van Essen, 2011, JN)/cerebral blood flow. We also tested the correlation between age/cognition prediction weights and the three organization maps. Spin test ```(https://github.com/spin-test/spin-test; Alexander-Bloch et al., 2018, NeuroImage)``` was used to evaluate the significance of the correlation.
+We calculated the Pearson correlation between topographic variability and age/cognition prediction weights, evolutionary expansion ```(Hill et al., 2010, PNAS)```/myelin ```(Glasser and Van Essen, 2011, JN)```/cerebral blood flow. We also tested the correlation between age/cognition prediction weights and the three organization maps. Spin test ```(https://github.com/spin-test/spin-test; Alexander-Bloch et al., 2018, NeuroImage)``` was used to evaluate the significance of the correlation.
 1. Step_1st_PrepareData_ForSpinTest.R
 <br>&emsp; ```Importing variability into .csv file, which will be the input file for the spin test function.```
 2. Step_2nd_SpinTest_PermutationCreate.m
