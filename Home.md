@@ -150,12 +150,8 @@ Using repeated (i.e., 100 times) random-split 2F-CV for evaluation of prediction
 <br>&emsp; ```Testing if functional network topography can predict the memory, social cognition accuracy and motion parameter.```
 8. Step_8th_Prediction_Specificity_Sig_Memory_RandomCV.m & Step_8th_Prediction_Specificity_Sig_SocialCog_RandomCV & Step_8th_Prediction_Specificity_Motion_RandomCV.m
 <br>&emsp; ```Calculating the significance of the prediction accuracy using permutation testing for memory, social cognition and motion.```
-9. Step_9th_1_Prediction_2Fold_500LeastMotion.py & Step_9th_2_Prediction_2Fold_Age_RegressMotion.py & Step_9th_3_Prediction_2Fold_Motion_RegressMotion.py
-<br>&emsp; ```1) Selecting the 500 subjects with the least head motion. With these subjects, we used functional network topography to predict motion parameter and brain maturity. 2) The features that regress out the motion cannot prediction motion, but can still predict brain maturity with almost the same prediction accuracy with our main results.```
-10. Step_10th_1_Prediction_Specificity_Sig_500LeastMotion.m & Step_10th_2_Prediction_Specificity_Sig_Age_RegressMotion.m & Step_10th_3_Prediction_Specificity_Sig_Motion_RegressMotion.m
-<br>&emsp; ```Calculating the significance of the prediction accuracy using permutation testing.```
-11. Step_11th_1_Histogram_Motion.R & Step_11th_2_Histogram_500LeastMotion.R & Step_11th_3_Histogram_RegressMotion.R
-<br>&emsp; ```Displaying the histogram of the permutation testing.```
+9. Step_9th_1_Prediction_10Fold_231LeastMotion.py & Step_9th_2_Prediction_Specificity_Sig_231LeastMotion 
+<br>&emsp; ```1) Selecting the tertile subjects with the least head motion. With these subjects, we used functional network topography to predict motion parameter and brain maturity. 
 
 ##### 3rd_Sorted_2FCV_Validation & 4th_Random_2FCV_Validation
 <br>&emsp; ```We predicted brain maturity and executive performance using association networks and sensorimotor networks separately. Association networks included networks 1, 3, 5, 7, 8, 9, 12, 14, 15, 17. Sensorimotor networks included networks 2, 4, 6, 10, 11, 13, 16. We also used both sorted 2F-CV and repeated (i.e., 100 times) random 2F-CV to evaluate the model.```
