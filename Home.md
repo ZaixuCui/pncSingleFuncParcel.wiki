@@ -154,7 +154,7 @@ Using repeated (i.e., 100 times) random-split 2F-CV for evaluation of prediction
 <br>&emsp; ```1) Selecting the tertile subjects with the least head motion. With these subjects, we used functional network topography to predict motion parameter and brain maturity. 
 
 ##### 3rd_Sorted_2FCV_Validation & 4th_Random_2FCV_Validation
-<br>&emsp; ```We predicted brain maturity and executive performance using association networks and sensorimotor networks separately. Association networks included networks 1, 3, 5, 7, 8, 9, 12, 14, 15, 17. Sensorimotor networks included networks 2, 4, 6, 10, 11, 13, 16. We also used both sorted 2F-CV and repeated (i.e., 100 times) random 2F-CV to evaluate the model.```
+```We predicted brain maturity and executive performance using association networks and sensorimotor networks separately. Association networks included networks 1, 3, 5, 7, 8, 9, 12, 14, 15, 17. Sensorimotor networks included networks 2, 4, 6, 10, 11, 13, 16. We also used both sorted 2F-CV and repeated (i.e., 100 times) random 2F-CV to evaluate the model.```
 
 #### AtlasLabel
 We used discrete atlas from NMF method to predict brain maturity and executive function performance. Totally the same steps as AtlasLoading part.
