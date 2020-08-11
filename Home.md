@@ -20,51 +20,9 @@ The spatial distribution of large-scale functional networks on the anatomic cort
 
 ### Step_2nd_SingleParcellation:
 Here, step1 to step4 are codes for single brain functional parcellation ```(Li et al., 2017, NeuroImage)```. See ```https://github.com/hmlicas/Collaborative_Brain_Decomposition``` for the codes of single parcellation. To better compare with other methods ```(Yeo et al., 2011, J Neurophysiol; Kong et al., 2018, Cerebral Cortex)```, we parcellated the brain into 17 networks.
-1. Step_1st_CreatePrepData.m
-<br>&emsp; ```Creating the spatial neighborhood for fsaverage5 surface space. After removing medial wall, we have 18715 vertices.```
-2. Step_2nd_ParcellationInitialize.m
-<br>&emsp; ```Calculating the group parcellation, which will be the initialization of single subject parcellation. We randomly chose 100 subjects and combined these subjects' data along time points and run non-negative matrix factorization (NMF) to decompose the whole brain into 17 networks. We repeated this procedure 50 times, finally 50 group atlas was acquired.```
-3. Step_3rd_SelRobustInit.m
-<br>&emsp; ```Using normalized cuts based spectrum clustering method to cluster the acquired 50 group atlases. Finally, one group atlas with 17 networks was acquired.```
-4. Step_4th_IndividualParcel.m
-<br>&emsp; ```Based on the acquired group atlas and the subject's specific fMRI data, we calculated the atlas for this specific subject. Finally, each subject had a loading matrix (size: 18715*17), in which the loading value quantifies the probability each vertex belonging to each network.```
-5. Step_5th_AtlasInformation_Extract.m
-<br>&emsp; ```Extract all subjects' loading matrix information into the same folder.```
-<br>&emsp; ```Also, extracting the discrete atlas for each subject by categorizing each vertex to the network with the highest loading, and put them into the same folder.```
-6. Step_6th_GroupAtlas_Extract.m
-<br>&emsp; ```Extracting loading matrix group atlas (the output of the script 'Step_3rd_SelRobustInit.m') and create the group discrete atlas by categorizing each vertex to the network with the highest loading.```
-7. Step_7th_NetworkNaming_Yeo.m
-<br>&emsp; ```Calculating the overlap between our networks with Yeo atlas.```
-8. Step_8th_Visualize_Workbench_Atlas.m
-<br>&emsp; ```Creating files for workbench visualization, including group loading map of 17 network, group hard label atlas and two specific subjects' hard label atlases.```
-8. Step_9th_1_Visualize_Workbench_AtlasVariability.m
-<br>&emsp; ```Calculating inter-subjects variability of loadings according to the formula: MADM=median(|x(i) - median(x)|).```
-<br>&emsp; ```Calculating the average of 17 variability brain map.```
-<br>&emsp; ```Calculating inter-subjects variability of all subjects hard label atlases according to the formula: H(x)=-sum(p(label(i))*log2(p(label(i))), i is from 1 to 17, p(label(i)) is the probability label(i) appears.```
-9. Step_9th_2_Visualize_Workbench_AtlasVariability.m
-<br>&emsp; ```Calculating network variability map of the three age groups, including youngest (231 subjects), middle (231 subjects) and oldest (231 subjects).```
-10. Step_10th_ViolinPlot_AtlasVariability_Loading.R
-<br>&emsp; ```Visualizing the variability of each network using violin plot.```
-11. Step_11th_SingleParcellation_7Networks
-<br>&emsp; ```Single parcellation into 7 networks for validation analysis.```
 
 ### Step_3rd_SingleParcellation_Kong:
 Using MS-HBM single brain parcellation method ```(Kong et al., 2018, Cerebral Cortex; https://github.com/ThomasYeoLab/CBIG/tree/master/stable_projects/brain_parcellation/Kong2019_MSHBM)``` on our dataset. Then we will test the consistence between our results and MS-HBM method.
-1. Step_1st_MaskTimeSeries.m
-<br>&emsp; ```Masking the time series data using the SNR mask.```
-2. Step_2nd_ConvertFileFormat.m
-<br>&emsp; ```Converting .mgh file into .nii.gz file. MS-HBM method need this kind input.```
-3. Step_3rd_PrepareInput_ForGenerateProfile.m & Step_4th_1_GenerateProfile.m & Step_4th_2_AverageProfile_IniParams.m
-<br>&emsp; ```As we have three fMRI runs and MS-HBM method needs multiple sessions data, so we used each run as a separate session.```
-```Generating the functional connectivity profiles and estimate initialization parameters (i.e., group atlas, inter-/intra- subjects variability).```
-4. Step_5th_PrepareInput_ForParcellation.m and Step_6th_IndividualizedParcellation.m
-<br>&emsp; ```Single parcellation for each subject. We used parameters c=30 and alpha=200, which was the optimal parameters for GSP dataset reported in Kong et al., 2018 Cerebral Cortex. GSP dataset had the same scanning parameters with PNC dataset we used. ```
-5. Step_7th_NetworkNaming_Yeo.m
-<br>&emsp; ```Calculating the overlap between MS-HBM networks atlas with Yeo atlas.```
-6. Step_8th_Visualize_Workbench.m
-<br>&emsp; ```Creating the atlas files for visualization in workbench.```
-7. Step_9th_LabelVariability_Map.m
-<br>&emsp; ```Calculating the across-subjects variability and creating files for visualization in workbench.```
 
 ### Step_4th_Atlas_Homogeneity_Reliability:
 We evaluated the network homogeneity and reliability of the acquired atlas. 
