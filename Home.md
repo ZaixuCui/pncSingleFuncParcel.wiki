@@ -26,43 +26,13 @@ Using MS-HBM single brain parcellation method ```(Kong et al., 2018, Cerebral Co
 
 ### Step_4th_Atlas_Homogeneity_Reliability:
 We evaluated the network homogeneity and reliability of the acquired atlas. 
-1. Step_1st_Homogeneity_Hongming.m
-<br>&emsp; ```Calculating the homogeneity of NMF loading atlas of each single subject. ```
-2. Step_2nd_Homogeneity_HongmingGroupAtlas.m
-<br>&emsp; ```Calculating the homogeneity of NMF group loading atlas. ```
-3. Step_3rd_Homogeneity_Yeo17Atlas.m
-<br>&emsp; ```Calculating the homogeneity of each subject using Yeo 17 atlas (Yeo et al., 2011, J Neurophysiol). ```
-4. Step_4th_Homogeneity_Kong.m
-<br>&emsp; ```Calculating the homogeneity of the single atlas created by MS-HBM method (Kong et al., 2018, Cerebral Cortex) for each single subject. ```
-5. Step_5th_Homogeneity_BarPlot.m
-<br>&emsp; ```Plotting the homogeneity. ```
-6. Step_6th_PrepareData_ForSpinTest.R
-<br>&emsp; ```Creating input files for spin test of each single subject's atlas and group atlas. ```
-7. Step_7th_SpinTest_PermutationCreate.m
-<br>&emsp; ```Creating the permutated atlas data by spin test. ```
-8. Step_8th_ARI_HongmingGroup_Yeo17.m
-<br>&emsp; ```Calculating the adjust rand index (ARI) between NMF discrete group atlas and Yeo 17 atlas, and testing the significance of the ARI. ```
-9. Step_9th_ARI_Hongming_Kong.m
-<br>&emsp; ```Calculating the ARI between single atlas of created by NMF method and that created by MS-HBM method, and testing the significance of the ARI. ```
-10. Step_10th_ARIMatrix_HistogramPlot.R & Step_10th_ARIMatrix_Plot.py
-<br>&emsp; ```Plotting the within-subject similarity and between-subject similarity of the parcellations from the two methods.```
 
 ### Step_5th_ProportionSizeEffects:
 1. Step_1st_NetworkProportionSize_AgeCognitionEffects.R
-<br>&emsp; ```We examined whether the total cortical representation of each network was associated with age or executive performance. Specifically, for each network, we summed the loadings of all vertices to summarize the total cortical representation of each probabilistic network. Notably, as networks were derived in template space, this measure controls for individual differences in total surface area, which varies across development. As brain development is known to be a nonlinear process (Blakemore, 2012; Grayson and Fair, 2017; Tamnes et al., 2017), we used general additive models (GAMs; Wood (2004)) to capture both linear and nonlinear associations with age. Within each GAM, age was modeled using a penalized spline, while covarying for sex and in-scanner motion. When testing the associations with executive performance, we further controlled for a spline of age. Bonferroni correction (Q < 0.05) was accounted.``` 
+<br>&emsp; ```We examined whether the total cortical representation of each network was associated with age or executive performance. Specifically, for each network, we summed the loadings of all vertices to summarize the total cortical representation of each probabilistic network. Notably, as networks were derived in template space, this measure controls for individual differences in total surface area, which varies across development. As brain development is known to be a nonlinear process (Blakemore, 2012; Grayson and Fair, 2017; Tamnes et al., 2017), we used general additive models (GAMs; Wood (2004)) to capture both linear and nonlinear associations with age. Within each GAM, age was modeled using a penalized spline, while covarying for sex and in-scanner motion. When testing the associations with executive performance, we further controlled for a spline of age. Bonferroni correction (p < 0.05) was accounted.``` 
 
 ### Step_6th_LoadingEffects:
 Mass-univariate associations between loading and age/executive performance of each vertex. FDR correction (Q < 0.05) was accounted.
-1. Step_1st_AgeCognitionEffects_AtlasLoading.R
-<br>&emsp; ```For each network, applying GAM model to each vertex to test the age and cognition effect of network loadings.```
-2. Step_2nd_WriteEffectMap_Workbench_Age.m & Step_2nd_WriteEffectMap_Workbench_EF.m
-<br>&emsp; ```Creating the workbench file to visualizing both age and EF effects.```
-3. Step_3rd_NetworkLoading_Youngest_Oldest.m
-<br>&emsp; ```Comparing the average atlas between young group (100 youngest subjects) and old group (100 oldest subjects) and extracting the difference between them.```
-4. Step_4th_Corr_NetworkVariability_EffectSize.R
-<br>&emsp; ```Calculating the correlation between the median across-subject network variability and number of significant vertices (FDR q < 0.05) across the 17 networks.```
-5. Step_5th_Loading_AgeZ_Corr_EachNetwork_PositiveZ_FDR.R
-<br>&emsp; ```For each network, calculating the correlation between the network loading and positive association strength (Z statistical value) across the significant vertices (FDR q < 0.05).```
 
 ### Step_7th_PredictionAnalysis:
 Individualized prediction of brain maturity and executive function performance using brain functional topography (i.e., the pattern of whole-brain loadings or discrete labels).
