@@ -6,7 +6,7 @@ The spatial distribution of large-scale functional networks on the anatomic cort
 
 ## Run the codes according to the order:
 ### Step_1st_PrepareData:
-<br>&emsp; Selecting our sample (i.e., 693 subjects).
+Selecting our sample (i.e., 693 subjects).
 <br>&emsp; ```We extracted the demographics, head motion during scanning and cognition performance (i.e., executive performance, memory and social cognition).```
 
 ### Step_2nd_SingleParcellation:
