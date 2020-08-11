@@ -7,7 +7,7 @@ The spatial distribution of large-scale functional networks on the anatomic cort
 ## Run the codes according to the order:
 ### Step_1st_PrepareData:
 Selecting our sample (i.e., 693 subjects).
-<br>&emsp; ```We extracted the demographics, head motion during scanning and cognition performance (i.e., executive performance, memory and social cognition).```
+<br>&emsp; We extracted the demographics, head motion during scanning and cognition performance (i.e., executive performance, memory and social cognition).
 
 ### Step_2nd_SingleParcellation:
 Here, step1 to step4 are codes for single brain functional parcellation ```(Li et al., 2017, NeuroImage)```. See ```https://github.com/hmlicas/Collaborative_Brain_Decomposition``` for the codes of single parcellation. To better compare with other methods ```(Yeo et al., 2011, J Neurophysiol; Kong et al., 2018, Cerebral Cortex)```, we parcellated the brain into 17 networks.
